@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182b59">
+<meta name="description" content="بازی آموزشی الفبای فارسی با ربات کوچولو">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>ماجراجویی ربات کوچولو | الفبای فارسی</title>
+<style>
+:root{--navy:#182b59;--blue:#3d72d9;--sky:#eaf4ff;--yellow:#ffd45c;--pink:#ff8eae;--green:#52c99a;--ink:#233052;--muted:#697796;--white:#fff;--shadow:0 12px 32px #20345b20}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Noto Sans Arabic",sans-serif;background:linear-gradient(160deg,#eaf5ff,#fff7e7 65%,#f4edff);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px solid #ffbf3e;outline-offset:3px}
+.app{max-width:960px;margin:auto;padding:14px 14px 34px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:20px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900}.brand .bot{font-size:35px}.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#ffffff20;border:1px solid #ffffff35;border-radius:30px;padding:7px 11px;font-size:13px}
+main{margin-top:16px}.screen{display:none}.screen.active{display:block}.hero{background:linear-gradient(120deg,#365fc0,#785bd5);color:white;border-radius:26px;padding:22px;display:grid;grid-template-columns:1.3fr .7fr;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(24px,5vw,38px);margin:0 0 10px}.hero p{line-height:1.9;margin:0 0 16px;color:#f0f3ff}.heroBot{text-align:center;font-size:clamp(80px,18vw,140px);filter:drop-shadow(0 12px 8px #17254b50);animation:bob 2.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}
+.btn{background:var(--yellow);color:#382c12;padding:12px 18px;border-radius:15px;font-weight:900;box-shadow:0 5px 0 #d5a933;transition:.12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d5a933}.btn.secondary{background:#fff;color:var(--navy);box-shadow:0 5px 0 #cbd8ed}.btn.blue{background:var(--blue);color:#fff;box-shadow:0 5px 0 #2852a9}.btn.pink{background:var(--pink);color:#54243a;box-shadow:0 5px 0 #d86d8c}.btn.small{padding:8px 12px;font-size:13px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.section-title h2{font-size:19px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:#fff;border:2px solid #e5edfa;border-radius:20px;padding:17px;box-shadow:var(--shadow);text-align:right;min-height:120px}.tile .emoji{font-size:35px}.tile h3{margin:8px 0 5px;font-size:17px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.panel{background:#fff;border:2px solid #e7eefb;border-radius:23px;padding:18px;box-shadow:var(--shadow)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.progress{height:10px;background:#e9eef8;border-radius:20px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#54c99c,#3b8bdd);width:0%;transition:.3s}
+.question{text-align:center;padding:16px 8px}.question .picture{font-size:clamp(70px,18vw,115px);margin:8px}.question h2{margin:6px 0;font-size:23px}.question p{color:var(--muted);line-height:1.8}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.answer{background:#f2f6ff;border:2px solid #dce7fb;border-radius:18px;padding:16px 8px;font-size:36px;font-weight:900;color:var(--navy)}.answer:active{transform:scale(.98)}.answer.correct{background:#dcfff0;border-color:#52c99a}.answer.wrong{background:#fff0f2;border-color:#ff8eae}
+.feedback{min-height:30px;text-align:center;font-weight:800;margin:12px 0}.letter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.letter{background:#f2f6ff;border:2px solid #dce7fb;border-radius:15px;padding:12px 4px;text-align:center}.letter b{display:block;font-size:30px;color:var(--navy)}.letter small{font-size:11px;color:var(--muted)}
+.letter-detail{text-align:center;padding:18px}.letter-detail .big{font-size:90px;color:var(--blue);font-weight:900}.letter-detail .pic{font-size:70px}.mission-list{display:grid;gap:10px}.mission{background:#f5f8ff;border-radius:16px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+footer{text-align:center;color:#7a86a1;font-size:11px;margin-top:20px;line-height:1.8}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#182b59;color:#fff;padding:12px 18px;border-radius:30px;box-shadow:var(--shadow);display:none;z-index:5}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.answers{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:145px}}
+@media(max-width:420px){.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr 1fr}.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:1fr .55fr;padding:17px}.heroBot{font-size:78px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><span class="bot">🤖</span><span>ماجراجویی ربات کوچولو</span></div>
+ <div class="stats"><span class="pill">⭐ <b id="stars">0</b></span><span class="pill">🏆 <b id="points">0</b></span><span class="pill">❤️ <b id="lives">3</b></span></div>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero">
+  <div><h1>سلام قهرمان کوچولو! 🌟</h1><p>ربات کوچولو برای پیدا کردن گنجینه‌ی حروف فارسی به کمک تو نیاز دارد. آماده‌ای بازی کنیم؟</p><button class="btn" onclick="startAdventure()">شروع ماجراجویی ←</button></div>
+  <div class="heroBot">🤖</div>
+ </div>
+ <div class="section-title"><h2>🧩 بخش‌های بازی</h2><span class="pill" style="background:#fff;color:#53617f">یاد بگیر و ستاره بگیر</span></div>
+ <div class="grid">
+  <button class="tile" onclick="startAdventure()"><div class="emoji">🚀</div><h3>ماجراجویی حروف</h3><p>با پاسخ درست، مرحله‌ها را پشت سر بگذار.</p></button>
+  <button class="tile" onclick="startListen()"><div class="emoji">🎧</div><h3>گوش کن و پیدا کن</h3><p>صدای کلمه را بشنو و حرف اولش را پیدا کن.</p></button>
+  <button class="tile" onclick="showLetters()"><div class="emoji">📚</div><h3>کتابخانه الفبا</h3><p>حروف را با نمونه و تلفظ یاد بگیر.</p></button>
+  <button class="tile" onclick="startMission()"><div class="emoji">🗝️</div><h3>ماموریت ربات</h3><p>معماهای کوتاه را حل کن و کلید بگیر.</p></button>
+ </div>
+ <div class="section-title"><h2>🎯 ماموریت امروز</h2></div>
+ <div class="panel"><div class="row"><b>پنج پاسخ درست پیدا کن</b><span>⭐ جایزه: ۵ ستاره</span></div><div class="progress"><i id="dailyProgress"></i></div><small id="dailyText" style="color:#697796">۰ از ۵ پاسخ درست</small></div>
+</section>
+
+<section id="game" class="screen">
+ <div class="panel">
+  <div class="row"><button class="btn secondary small" onclick="goHome()">خانه</button><b id="modeTitle">ماجراجویی حروف</b><span id="levelLabel">مرحله ۱</span></div>
+  <div class="progress"><i id="gameProgress"></i></div>
+  <div class="question"><div class="picture" id="qPicture">🐄</div><h2 id="qTitle">گاو با کدام حرف شروع می‌شود؟</h2><p id="qHint">به تصویر نگاه کن و حرف درست را انتخاب کن.</p></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="row"><span id="roundLabel">پرسش ۱ از ۸</span><button class="btn blue" id="nextBtn" onclick="nextQuestion()" disabled>بعدی ←</button></div>
+ </div>
+</section>
+
+<section id="letters" class="screen">
+ <div class="panel">
+  <div class="row"><button class="btn secondary small" onclick="goHome()">خانه</button><h2>📚 کتابخانه الفبا</h2></div>
+  <p style="color:#697796;line-height:1.8">روی هر حرف بزن تا نمونه‌ی آن را ببینی و صدایش را بشنوی.</p>
+  <div class="letter-grid" id="letterGrid"></div>
+  <div id="letterDetail" class="letter-detail" style="display:none"></div>
+ </div>
+</section>
+
+<section id="mission" class="screen">
+ <div class="panel">
+  <div class="row"><button class="btn secondary small" onclick="goHome()">خانه</button><h2>🗝️ ماموریت ربات</h2></div>
+  <p style="line-height:1.9;color:#697796">برای باز کردن درِ گنج، به سه معمای ربات جواب بده.</p>
+  <div class="mission-list" id="missionList"></div>
+ </div>
+</section>
+</main>
+<footer>این بازی برای تمرین و یادگیری الفبای فارسی ساخته شده است. 🌈<br>پیشرفت و ستاره‌ها روی همین دستگاه ذخیره می‌شوند.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const items=[
+ {word:"گاو",letter:"گ",pic:"🐄",hint:"گاو"},
+ {word:"بادکنک",letter:"ب",pic:"🎈",hint:"بادکنک"},
+ {word:"ماه",letter:"م",pic:"🌙",hint:"ماه"},
+ {word:"سیب",letter:"س",pic:"🍎",hint:"سیب"},
+ {word:"فیل",letter:"ف",pic:"🐘",hint:"فیل"},
+ {word:"خرگوش",letter:"خ",pic:"🐰",hint:"خرگوش"},
+ {word:"کتاب",letter:"ک",pic:"📘",hint:"کتاب"},
+ {word:"زرافه",letter:"ز",pic:"🦒",hint:"زرافه"},
+ {word:"دست",letter:"د",pic:"✋",hint:"دست"},
+ {word:"نان",letter:"ن",pic:"🍞",hint:"نان"},
+ {word:"توپ",letter:"ت",pic:"⚽",hint:"توپ"},
+ {word:"گل",letter:"گ",pic:"🌷",hint:"گل"}
+];
+const alphabet=[
+["ا","انار","🍎"],["ب","بادکنک","🎈"],["پ","پرنده","🐦"],["ت","توپ","⚽"],["ث","ثریا","✨"],["ج","جوجه","🐥"],["چ","چتر","☂️"],["ح","حوض","💧"],["خ","خرگوش","🐰"],["د","درخت","🌳"],["ذ","ذرت","🌽"],["ر","رنگین‌کمان","🌈"],["ز","زرافه","🦒"],["ژ","ژاکت","🧥"],["س","سیب","🍎"],["ش","شیر","🦁"],["ص","صابون","🧼"],["ض","ضربدر","❎"],["ط","طوطی","🦜"],["ظ","ظرف","🥣"],["ع","عینک","👓"],["غ","غنچه","🌷"],["ف","فیل","🐘"],["ق","قلب","❤️"],["ک","کتاب","📘"],["گ","گربه","🐱"],["ل","لیمو","🍋"],["م","ماه","🌙"],["ن","نان","🍞"],["و","ورزش","🏃"],["ه","هواپیما","✈️"],["ی","یخ","🧊"]
+];
+let state={stars:0,points:0,lives:3,daily:0,round:0,mode:"adventure",current:null,answered:false,missionDone:[]};
+try{const saved=JSON.parse(localStorage.getItem("robotAlphabetSave")||"{}");state={...state,...saved};}catch(e){}
+function save(){localStorage.setItem("robotAlphabetSave",JSON.stringify({stars:state.stars,points:state.points,daily:state.daily,missionDone:state.missionDone}));renderStats()}
+function renderStats(){document.getElementById("stars").textContent=state.stars;document.getElementById("points").textContent=state.points;document.getElementById("lives").textContent=state.lives;document.getElementById("dailyProgress").style.width=Math.min(100,state.daily*20)+"%";document.getElementById("dailyText").textContent=Math.min(5,state.daily)+" از ۵ پاسخ درست"}
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active")}
+function goHome(){state.lives=3;renderStats();show("home")}
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",1800)}
+function speak(s){if(!("speechSynthesis" in window)){toast("پخش صدا در این مرورگر پشتیبانی نمی‌شود");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang="fa-IR";u.rate=.82;speechSynthesis.speak(u)}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startAdventure(){state.mode="adventure";state.round=0;state.lives=3;show("game");makeQuestion()}
+function startListen(){state.mode="listen";state.round=0;state.lives=3;show("game");makeQuestion()}
+function startMission(){show("mission");const qs=[["کدام کلمه با «ب» شروع می‌شود؟",["سیب","بادکنک","ماه"],1],["کدام حرف اول «فیل» است؟",["ف","م","ن"],0],["کدام تصویر با «گ» شروع می‌شود؟",["🍎","🐄","🐘"],1]];document.getElementById("missionList").innerHTML=qs.map((q,i)=>`<div class="mission"><div><b>معمای ${i+1}</b><p>${q[0]}</p><div>${q[1].map((a,j)=>`<button class="btn secondary small" onclick="missionAnswer(${i},${j})">${a}</button> `).join("")}</div><small id="m${i}"></small></div><span>🔐</span></div>`).join("");window.missionQs=qs}
+function missionAnswer(i,j){if(state.missionDone.includes(i)){toast("این معما را حل کرده‌ای!");return}if(j===window.missionQs[i][2]){state.missionDone.push(i);state.stars+=2;state.points+=10;save();document.getElementById("m"+i).textContent="آفرین! دو ستاره گرفتی ⭐";toast("درست گفتی!")}else{document.getElementById("m"+i).textContent="یک بار دیگر تلاش کن 🌱"}}
+function makeQuestion(){state.answered=false;const item=items[state.round%items.length];state.current=item;document.getElementById("modeTitle").textContent=state.mode==="listen"?"گوش کن و پیدا کن":"ماجراجویی حروف";document.getElementById("levelLabel").textContent="مرحله "+(state.round+1);document.getElementById("qPicture").textContent=state.mode==="listen"?"🔊":item.pic;document.getElementById("qTitle").textContent=state.mode==="listen"?"صدای کلمه را بشنو و حرف اولش را پیدا کن":item.word+" با کدام حرف شروع می‌شود؟";document.getElementById("qHint").textContent=state.mode==="listen"?"برای شنیدن دوباره روی دکمه صدا بزن.":"به تصویر نگاه کن و حرف درست را انتخاب کن.";document.getElementById("roundLabel").textContent="پرسش "+(state.round+1)+" از ۸";document.getElementById("gameProgress").style.width=(state.round/8*100)+"%";document.getElementById("feedback").textContent="";document.getElementById("nextBtn").disabled=true;let wrong=shuffle(alphabet.map(a=>a[0]).filter(x=>x!==item.letter)).slice(0,3);let opts=shuffle([item.letter,...wrong]);document.getElementById("answers").innerHTML=opts.map(x=>`<button class="answer" onclick="answer('${x}',this)">${x}</button>`).join("");if(state.mode==="listen"){const b=document.createElement("button");b.className="btn pink";b.textContent="🔊 پخش صدا";b.onclick=()=>speak(item.word);document.getElementById("qHint").appendChild(b);setTimeout(()=>speak(item.word),350)}}
+function answer(letter,el){if(state.answered)return;state.answered=true;const ok=letter===state.current.letter;document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===state.current.letter)b.classList.add("correct")});if(ok){state.points+=10;state.stars+=1;state.daily+=1;document.getElementById("feedback").textContent="آفرین! پاسخ درست است 🌟";speak("آفرین");}else{el.classList.add("wrong");state.lives=Math.max(0,state.lives-1);document.getElementById("feedback").textContent="اشکالی ندارد؛ حرف درست «"+state.current.letter+"» است. دوباره تمرین می‌کنیم.";speak(state.current.letter)}save();document.getElementById("nextBtn").disabled=false}
+function nextQuestion(){if(!state.answered)return;state.round++;if(state.round>=8){document.getElementById("qPicture").textContent="🏆";document.getElementById("qTitle").textContent="مرحله را تمام کردی!";document.getElementById("qHint").textContent="ربات کوچولو به تو افتخار می‌کند.";document.getElementById("answers").innerHTML="";document.getElementById("feedback").textContent="امتیاز تو: "+state.points+" | ستاره‌ها: "+state.stars;document.getElementById("nextBtn").textContent="بازگشت به خانه";document.getElementById("nextBtn").onclick=goHome;document.getElementById("nextBtn").disabled=false;return}makeQuestion()}
+function showLetters(){show("letters");document.getElementById("letterGrid").innerHTML=alphabet.map((a,i)=>`<button class="letter" onclick="letterDetail(${i})"><b>${a[0]}</b><small>${a[1]}</small></button>`).join("");document.getElementById("letterDetail").style.display="none"}
+function letterDetail(i){const a=alphabet[i],d=document.getElementById("letterDetail");d.style.display="block";d.innerHTML=`<div class="big">${a[0]}</div><div class="pic">${a[2]}</div><h2>${a[1]}</h2><button class="btn blue" onclick="speak('${a[1]}')">🔊 شنیدن نام</button>`;d.scrollIntoView({behavior:"smooth",block:"nearest"})}
+renderStats();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>

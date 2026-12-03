@@ -1,0 +1,12 @@
+{
+  "name": "ماجراجویی ربات کوچولو - الفبای فارسی",
+  "short_name": "ربات الفبا",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf5ff",
+  "theme_color": "#182b59",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
