@@ -8,5 +8,20 @@
   "display": "standalone",
   "background_color": "#eaf5ff",
   "theme_color": "#182b59",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "description": "بازی آموزشی الفبای فارسی برای کودکان؛ حرف، تصویر، صدا و بازی",
+  "orientation": "portrait",
+  "categories": [
+    "education",
+    "games",
+    "kids"
+  ],
+  "id": "./"
 }
