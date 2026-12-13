@@ -53,6 +53,14 @@ td button{width:100%;background:#f2f6ff;border:2px solid #dce7fb;border-radius:1
 .c.f,.c.m{animation:pin .3s}
 .cf{position:fixed;left:50%;top:40%;font-size:26px;pointer-events:none;z-index:20;animation:cf 1.1s ease-out forwards}@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
 .pic svg.i{width:1.5em;height:1.5em}.a svg.i{width:1.5em;height:1.5em;vertical-align:middle}.l span svg.i{width:40px;height:40px}.c svg.i{width:72%;height:72%}
+.top{background:linear-gradient(120deg,#182b59,#3b3fb0)}
+body::before{content:"ا ب پ ت ج چ د ر س ش گ م ن ه ی";position:fixed;inset:-10%;font-size:64px;font-weight:900;color:#3d72d90f;line-height:2.4;word-spacing:50px;overflow:hidden;z-index:-1;pointer-events:none;transform:rotate(-8deg)}
+.hero{background:linear-gradient(120deg,#2f5fd0,#8a4fe0 70%,#ff7eb3);position:relative;overflow:hidden}.hero::after{content:"✨";position:absolute;font-size:30px;top:6px;left:14px;animation:fl 2.4s infinite}.hero .btn{margin:10px 0 0 8px}
+.map{display:flex;flex-wrap:wrap;gap:14px 8px;justify-content:center}.sh{flex-basis:100%;margin:8px 0 0;font-size:14px;font-weight:900;color:var(--navy);background:#eaf1ff;border-radius:12px;padding:7px 12px}
+.nd{width:86px;text-align:center}.nd button{width:70px;height:70px;border-radius:50%;font-size:30px;background:#dfe6f5;box-shadow:0 5px 0 #b8c4df}.nd.dn button{background:#bff0d8;box-shadow:0 5px 0 #52c99a}.nd.cu button{background:var(--yellow);box-shadow:0 5px 0 #d5a933;animation:pulse 1.4s infinite}.nd small{display:block;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}.nd.lk{opacity:.6}@keyframes pulse{50%{transform:scale(1.12)}}
+.tiles .a.sw{font-size:22px;min-width:auto;padding:10px 14px}
+.song{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;background:linear-gradient(120deg,#ff8eae,#ffb86b);color:#4a2438;border-radius:20px;padding:12px 16px;box-shadow:var(--sh);text-align:right}.song b{font-size:16px}.song small{display:block;font-size:12px;opacity:.85;margin-top:2px}.sgi{font-size:34px;width:58px;height:58px;flex:none;border-radius:50%;background:#fff9;display:grid;place-items:center}.sing .sgi{animation:pulse 1s infinite}.sing .bot{animation-duration:.8s}
+.txt{font-size:26px;line-height:2.6;text-align:center;background:#fffdf5;border:2px dashed #f0dca8;border-radius:18px;padding:12px;margin:8px 0}.hwd{font:inherit;background:none;border-radius:10px;padding:0 6px;margin:0 2px;color:var(--navy);font-weight:700}.hwd.ok{background:#bff0d8}.hwd.no{animation:shake .35s}
 footer{text-align:center;color:#7a86a1;font-size:11px;margin-top:18px;line-height:1.8}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:30px;display:none;z-index:9;max-width:90%;text-align:center;font-size:13px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.lg{grid-template-columns:repeat(6,1fr)}.ans{grid-template-columns:repeat(4,1fr)}}
@@ -64,9 +72,10 @@ footer{text-align:center;color:#7a86a1;font-size:11px;margin-top:18px;line-heigh
 <header class="top"><div class="brand"><span>🤖</span><span>ربات کوچولو</span></div><div><span class="pill">⭐ <b id="st">0</b></span><span class="pill">🏆 <b id="pt">0</b></span><span class="pill">🔤 <b id="lr">0</b>/۳۳</span><span class="pill" id="rk"></span></div></header>
 
 <section id="home" class="screen active">
- <div class="hero"><div><h1>سلام قهرمان کوچولو! 🌟</h1><p>ربات کوچولو گنجینه‌ی حروف را گم کرده. با بازی کردن کمکش کن و ستاره جمع کن!</p></div><div class="bot">🤖</div></div>
+ <div class="hero"><div><h1>سلام قهرمان کوچولو! 🌟</h1><p id="hb"></p><button class="btn" onclick="runNode(Math.min(S.lv,N.length-1))">ادامه‌ی مسیر ▶</button><button class="btn s" onclick="showMap()">🗺️ نقشه</button></div><div class="bot">🤖</div></div>
+ <button class="song" onclick="song()"><span class="sgi" id="sgi">🎵</span><span><b>آهنگ الفبا</b><small id="sgs">بزن تا با ربات الفبا را بخوانیم!</small></span></button>
  <div class="panel" style="margin-top:12px"><div class="row"><b>🎯 ماموریت امروز: ۵ پاسخ درست</b><span id="dt">۰ از ۵</span></div><div class="bar"><i id="db"></i></div></div>
- <h2>🎮 بازی‌ها</h2>
+ <h2>🎮 بازی‌های آزاد</h2><p style="color:var(--muted);font-size:12px;margin:-4px 2px 10px">با حرف‌هایی که تا حالا یاد گرفته‌ای بازی می‌شوند.</p>
  <div class="grid">
   <button class="tile" onclick="startQ('pic')"><i>🚀</i><h3>ماجراجویی حروف</h3><p>تصویر را ببین و حرف اول را پیدا کن.</p></button>
   <button class="tile" onclick="startQ('listen')"><i>🎧</i><h3>گوش کن و پیدا کن</h3><p>کلمه را بشنو و حرف اولش را بگو.</p></button>
@@ -87,7 +96,7 @@ footer{text-align:center;color:#7a86a1;font-size:11px;margin-top:18px;line-heigh
 </section>
 
 <section id="game" class="screen"><div class="panel">
- <div class="row"><button class="btn s sm" onclick="goHome()">خانه</button><b id="gl">❤️❤️❤️</b><span id="gr"></span></div>
+ <div class="row"><button class="btn s sm" onclick="back()">خانه</button><b id="gl">❤️❤️❤️</b><span id="gr"></span></div>
  <div class="bar"><i id="gb"></i></div>
  <div class="q"><div class="stage" id="stg"><div class="pic" id="qp"></div></div><span class="mas" id="mas">🤖</span><h3 id="qt"></h3><p id="qh"></p></div>
  <div class="ans" id="ans"></div><div class="fb" id="fb"></div>
@@ -95,16 +104,16 @@ footer{text-align:center;color:#7a86a1;font-size:11px;margin-top:18px;line-heigh
 </div></section>
 
 <section id="lib" class="screen"><div class="panel">
- <div class="row"><button class="btn s sm" onclick="goHome()">خانه</button><b>📚 کتابخانه الفبا</b></div>
+ <div class="row"><button class="btn s sm" onclick="goHome()">خانه</button><b>📚 کتابخانه الفبا</b><button class="btn p sm" id="sg2" onclick="song()">🎵 آهنگ</button></div>
  <p style="color:var(--muted);font-size:13px">روی هر حرف بزن. حرف‌های سبز را قبلاً یاد گرفته‌ای.</p>
  <div id="det" class="det" style="display:none"></div><div class="lg" id="lg"></div>
 </div></section>
 
 <section id="tbl" class="screen"><div class="panel">
- <div class="row"><button class="btn s sm" onclick="goHome()">خانه</button><b>🎼 جدول صداها</b></div>
+ <div class="row"><button class="btn s sm" onclick="back()">خانه</button><b>🎼 جدول صداها</b></div>
  <p style="color:var(--muted);font-size:13px;line-height:1.8">روی هر خانه بزن تا صدایش را بشنوی.</p>
  <div class="det" style="padding:4px"><span id="tbig" style="font-size:60px;font-weight:900;color:var(--blue)">بَ</span><div id="tsub" style="color:var(--muted)">فتحه: صدای «اَ»</div></div>
- <div class="tw"><table id="tb"></table></div>
+ <div class="tw"><table id="tb"></table></div><div class="row" style="margin-top:10px"><span></span><button class="btn b" id="tbn" style="display:none" onclick="pathDone(CUR);goNext()">ادامه ←</button></div>
 </div></section>
 
 <section id="bal" class="screen"><div class="panel">
@@ -119,18 +128,27 @@ footer{text-align:center;color:#7a86a1;font-size:11px;margin-top:18px;line-heigh
 </div></section>
 
 <section id="trc" class="screen"><div class="panel">
- <div class="row"><button class="btn s sm" onclick="goHome()">خانه</button><b id="tt"></b><button class="btn p sm" onclick="speak(A[TR.i][0])">🔊</button></div>
+ <div class="row"><button class="btn s sm" onclick="goHome()">خانه</button><b id="tt"></b><button class="btn p sm" onclick="speak(TR.p[TR.i][0])">🔊</button></div>
  <canvas id="cv" class="cv" width="320" height="320"></canvas><div class="fb" id="tf">با انگشتت روی حرف خاکستری رنگ کن.</div>
  <div class="row"><button class="btn s sm" onclick="trDraw()">پاک کن</button><button class="btn b" onclick="trCheck()">تمام شد ✔</button><button class="btn sm" onclick="trNext()">حرف بعدی ←</button></div>
 </div></section>
 
 <section id="wb" class="screen"><div class="panel">
- <div class="row"><button class="btn s sm" onclick="goHome()">خانه</button><b>🧩 کلمه‌ساز</b><span id="wn"></span></div>
+ <div class="row"><button class="btn s sm" onclick="back()">خانه</button><b id="wtt">🧩 کلمه‌ساز</b><span id="wn"></span></div>
  <div class="q"><div class="pic" id="wp"></div><p>حرف‌ها را به ترتیب بزن تا اسم تصویر ساخته شود.</p></div>
  <div class="slot" id="wsl"></div><div class="tiles" id="wt"></div><div class="fb" id="wf"></div>
- <div class="row"><button class="btn p sm" onclick="speak(WB.a?WB.a[1]:'')">🔊 اسم تصویر</button><button class="btn b" id="wx" onclick="wbNext()" disabled>بعدی ←</button></div>
+ <div class="row"><button class="btn p sm" onclick="speak(WB.say||'')">🔊 اسم تصویر</button><button class="btn b" id="wx" onclick="wbNext()" disabled>بعدی ←</button></div>
 </div></section>
 
+<section id="map" class="screen"><div class="panel"><div class="row"><button class="btn s sm" onclick="goHome()">خانه</button><b>🗺️ مسیر یادگیری</b><span id="mpc"></span></div>
+ <p style="color:var(--muted);font-size:13px;line-height:1.8">هر مرحله را که تمام کنی، مرحله‌ی بعد باز می‌شود.</p><div class="map" id="mp"></div></div></section>
+<section id="ln" class="screen"><div class="panel"><div class="row"><button class="btn s sm" onclick="back()">نقشه</button><b id="lnt"></b></div>
+ <p id="lnh" style="color:var(--muted);font-size:13px;line-height:1.8"></p><div id="lnd" class="det" style="display:none"></div><div class="lg" id="lng" style="grid-template-columns:repeat(3,1fr)"></div>
+ <div class="row" style="margin-top:12px"><span></span><button class="btn b" id="lnb" onclick="lnDone()" disabled>ادامه ←</button></div></div></section>
+<section id="hunt" class="screen"><div class="panel"><div class="row"><button class="btn s sm" onclick="back()">نقشه</button><b id="ht"></b><span id="hn"></span></div>
+ <p id="hq" style="font-size:17px;font-weight:800;text-align:center"></p><div id="hx" class="txt"></div><div class="fb" id="hf"></div>
+ <div class="row"><span></span><button class="btn b" id="hnx" onclick="huntNext()" disabled>بعدی ←</button></div></div></section>
+<details style="margin-top:14px;font-size:13px;line-height:2;color:#697796"><summary>🔊 اگر صدا نمی‌آید</summary>صدا با «تبدیل متن به گفتار» گوشی پخش می‌شود و بعضی گوشی‌ها صدای فارسی ندارند. ۱) تنظیمات گوشی ← مدیریت کلی ← تبدیل متن به گفتار. ۲) موتور Google را انتخاب کن و داده‌ی صدای فارسی را نصب کن (اگر در فهرست بود). ۳) اگر فارسی نبود، معلم می‌تواند صدای خودش را ضبط کند و در پوشه‌ی audio بگذارد (راهنما در README).<br><button class="btn p sm" onclick="speak('سلام')">🔊 تست صدا</button></details>
 <footer>پیشرفت و ستاره‌ها روی همین دستگاه ذخیره می‌شوند. 🌈<br>برای شنیدن صدا، گوشی به صدای فارسی نیاز دارد.</footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -176,72 +194,143 @@ const sim=(a,b)=>SIM.some(g=>g.includes(a)&&g.includes(b));
 const MK=[["َ","فتحه: صدای «اَ»"],["ِ","کسره: صدای «اِ»"],["ُ","ضمه: صدای «اُ»"]];
 const $=id=>document.getElementById(id),R=a=>a[Math.floor(Math.random()*a.length)],sh=a=>[...a].sort(()=>Math.random()-.5);
 const dig=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-let S={stars:0,points:0,learned:[],day:"",daily:0};
+let S={stars:0,points:0,learned:[],day:"",daily:0,lv:0};
 try{S={...S,...JSON.parse(localStorage.getItem("robotAlpha2")||"{}")}}catch(e){}
 const today=new Date().toDateString();if(S.day!==today){S.day=today;S.daily=0}
 function save(){try{localStorage.setItem("robotAlpha2",JSON.stringify(S))}catch(e){}stats()}
-function stats(){$("st").textContent=dig(S.stars);$("pt").textContent=dig(S.points);$("lr").textContent=dig(S.learned.length);$("db").style.width=Math.min(100,S.daily*20)+"%";$("dt").textContent=dig(Math.min(5,S.daily))+" از ۵";$("rk").textContent=RK.filter(r=>S.stars>=r[0]).pop()[1]}
+function stats(){$("st").textContent=dig(S.stars);$("pt").textContent=dig(S.points);$("lr").textContent=dig(S.learned.length);$("db").style.width=Math.min(100,S.daily*20)+"%";$("dt").textContent=dig(Math.min(5,S.daily))+" از ۵";$("rk").textContent=RK.filter(r=>S.stars>=r[0]).pop()[1];$("hb").textContent="مرحله‌ی "+dig(Math.min(S.lv,N.length-1)+1)+" از "+dig(N.length)+": "+N[Math.min(S.lv,N.length-1)].t}
 const hue=l=>(A.findIndex(a=>a[0]==l)*47)%360;
 const RK=[[0,"ربات تازه‌کار 🔩"],[20,"ربات کوچولو ⚙️"],[60,"ربات باهوش 💡"],[120,"ربات قهرمان 🏅"],[250,"ابرربات 🚀"]];
 let AC;function snd(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.currentTime;(ok?[660,880,1100]:[240,190]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(.15,n+i*.09);g.gain.exponentialRampToValueAtTime(.001,n+i*.09+.25);o.connect(g);g.connect(AC.destination);o.start(n+i*.09);o.stop(n+i*.09+.3)})}catch(e){}}
 function boom(){for(let i=0;i<16;i++){const s=document.createElement("span");s.className="cf";s.textContent=R(["⭐","🎉","✨","💖","🌟"]);s.style.setProperty("--dx",(Math.random()*320-160)+"px");s.style.setProperty("--dy",(Math.random()*260-200)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}}
 function react(e){const m=$("mas");m.textContent=e;m.classList.remove("j");m.offsetWidth;m.classList.add("j");setTimeout(()=>m.textContent="🤖",1400)}
 function good(l,pts=10){snd(true);boom();react("🥳");S.points+=pts;S.stars++;S.daily++;if(l&&!S.learned.includes(l))S.learned.push(l);save()}
-function show(id){stopBal();document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");scrollTo(0,0)}
-function goHome(){show("home");stats()}
+function show(id){stopBal();if(id!="home"&&id!="lib")SONG.pause();document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");scrollTo(0,0)}
+function goHome(){CUR=null;show("home");stats()}
 function toast(s){const t=$("toast");t.textContent=s;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2200)}
 let voice=null,warned=false;
 function pick(){const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang.replace("_","-").toLowerCase().startsWith("fa"))||null}
 if("speechSynthesis" in window){pick();speechSynthesis.onvoiceschanged=pick}
-function speak(s){if(!("speechSynthesis" in window)){toast("این مرورگر صدا را پشتیبانی نمی‌کند");return}
+function tts(s){if(!("speechSynthesis" in window)){toast("این مرورگر صدا را پشتیبانی نمی‌کند");return}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang="fa-IR";if(voice)u.voice=voice;u.rate=.75;speechSynthesis.speak(u);
  if(!voice&&!warned){warned=true;toast("صدای فارسی روی این گوشی پیدا نشد. در تنظیمات گوشی «تبدیل متن به گفتار» صدای فارسی را نصب کن.")}}
 
+/* ---------- Path ---------- */
+let Q={},CUR=null,LN={};
+const LOCK="اول مرحله‌ی ۱ مسیر یادگیری را تمام کن 🔒";
+const G=["اآبپت","ثجچحخ","دذرزژ","سشصضط","ظعغفق","کگلمن","وهی"];
+const GA=g=>A.filter(a=>[...G[g]].includes(a[0]));
+const CU=g=>A.filter(a=>G.slice(0,g+1).join("").includes(a[0]));
+const KL=()=>A.filter(a=>G.slice(0,Math.ceil(S.lv/3)).join("").includes(a[0]));
+const WD=(set,mn,mx,u)=>A.filter(a=>{const w=[...a[1]];return w.length>=mn&&w.length<=mx&&w.every(c=>set.includes(c))&&(!u||new Set(w).size==w.length)});
+const SB=[[["سیب","این سیب است"],["فیل","فیل بزرگ است"],["ماه","ماه قشنگ است"],["نان","این نان است"],["گاو","این گاو است"]],[["پروانه","پروانه روی گل است"],["شیر","شیر در جنگل است"],["قایق","قایق روی آب است"],["ماه","ماه در آسمان است"],["اسب","اسب سریع می‌دود"]]];
+const N=[];G.forEach((g,i)=>N.push({k:"learn",g:i,h:"بخش "+dig(i+1)+": "+[...g].join(" "),t:"حرف‌ها را ببین"},{k:"pic",g:i,t:"تصویر و حرف"},{k:"vow",g:i,t:"صدای حرف"}));
+N.push({k:"vl",h:"مصوت‌ها (صداها)",t:"شش صدا"},{k:"vq",t:"کدام صدا؟"},{k:"tbl",h:"هجا: حرف + صدا",t:"جدول هجاها"},{k:"syl",t:"هجا را پیدا کن"},{k:"blend",h:"هجاها را بچین",t:"هجاچین"},{k:"rd",t:"کلمه را بخوان"},{k:"wb",min:2,max:3,h:"کلمه‌سازی",t:"کلمه‌ساز ۱"},{k:"wb",min:4,max:5,t:"کلمه‌ساز ۲"},{k:"miss",t:"حرف گمشده"},{k:"pos",t:"جای حرف"},{k:"hl",h:"خواندن متن",t:"حرف را بیاب"},{k:"hw",t:"کلمه را بیاب"},{k:"sent",n:0,h:"جمله‌سازی",t:"جمله‌ساز ۱"},{k:"sent",n:1,t:"جمله‌ساز ۲"},{k:"cz",t:"جمله‌ی ناقص"});
+const V6=["َ","ِ","ُ","ا","و","ی"];
+const VW=[["َ","فتحه","کوتاه","صدای «اَ»"],["ِ","کسره","کوتاه","صدای «اِ»"],["ُ","ضمه","کوتاه","صدای «اُ»"],["ا","آ","بلند","صدای «آ» (کشیده)"],["و","او","بلند","صدای «او» (کشیده)"],["ی","ای","بلند","صدای «ای» (کشیده)"]];
+const BK=[["بابا","با|با","👨"],["مامان","ما|مان","👩"],["آبی","آ|بی","💙"],["دانه","دا|نه","🌾"],["ماهی","ما|هی","🐟"],["گربه","گُر|به","🐱"],["پروانه","پَر|وا|نه","🦋"],["دوچرخه","دو|چَر|خه","🚲"],["ستاره","سِ|تا|ره","⭐"],["خورشید","خور|شید","☀️"],["درخت","دَ|رَخت","🌳"],["کتاب","کِ|تاب","📘"],["مداد","مِ|داد","✏️"],["ماشین","ما|شین","🚗"],["قایق","قا|یق","⛵"],["بادکنک","باد|کُ|نَک","🎈"],["شیرینی","شی|ری|نی","🍰"],["پنجره","پَن|جَ|ره","🪟"],["زنبور","زَن|بور","🐝"],["خانه","خا|نه","🏠"]];
+const HP=["بابا نان آورد . مادر آب آورد . دانا نان خورد .","ماه در آسمان است . ماهی در آب است . گربه روی بام است .","پروانه روی گل است . سیب روی درخت است . زرافه درخت را دید ."];
+const SONG=new Audio("alphabet-song.mp3");SONG.preload="none";
+function song(){if(SONG.paused)SONG.play().catch(()=>toast("فایل آهنگ پیدا نشد"));else SONG.pause()}
+SONG.onplay=SONG.onpause=SONG.onended=()=>{const on=!SONG.paused;document.body.classList.toggle("sing",on);$("sgi").textContent=on?"⏸️":"🎵";$("sgs").textContent=on?"در حال پخش… برای ایست دوباره بزن":"بزن تا با ربات الفبا را بخوانیم!";$("sg2").textContent=on?"⏸️ ایست":"🎵 آهنگ"};
+const SND={"ا":"l01","ب":"l03","پ":"l04","ت":"l05","ث":"l06","ج":"l07","چ":"l08","ح":"l09","خ":"l10","د":"l11","ذ":"l12","ر":"l13","ز":"l14","ژ":"l15","س":"l16","ش":"l17","ص":"l18","ض":"l19","ط":"l20","ظ":"l21","ع":"l22","غ":"l23","ف":"l24","ق":"l25","ک":"l26","گ":"l27","ل":"l28","م":"l29","ن":"l30","ه":"l32","و":"l31","ی":"l33"};let AU;
+function speak(s){SONG.pause();if(AU)AU.pause();if("speechSynthesis" in window)speechSynthesis.cancel();const f=SND[s];if(!f)return tts(s);AU=new Audio(f+".mp3");AU.onerror=()=>tts(s);AU.play().catch(()=>{})}
+function nxt(arr,o){if(!o.deck||!o.deck.length){o.deck=sh(arr);if(o.deck.length>1&&o.deck[o.deck.length-1]==o.last)o.deck.reverse()}o.last=o.deck.pop();return o.last}
+function back(){CUR!=null?showMap():goHome()}
+function pathDone(i){if(S.lv<=i){S.lv=i+1;S.stars+=3;S.points+=20}else S.stars++;save()}
+function goNext(){const i=(CUR!=null?CUR:S.lv-1)+1;if(i>=N.length){showMap();toast("🎉 همه‌ی مرحله‌ها تمام شد!");return}runNode(i)}
+function runNode(i){const n=N[i];if(i>S.lv)return toast("اول مرحله‌های قبلی را تمام کن 🔒");CUR=i;
+ if(n.k=="learn")runLearn(i);else if(n.k=="vl")runVL(i);else if(n.k=="tbl")showTable();else if(n.k=="hl"||n.k=="hw")startHunt(i);else if(n.k=="wb"||n.k=="sent"||n.k=="blend")startWB(i);else startQ(n.k,i)}
+function showMap(){CUR=null;show("map");const ic={learn:"📖",pic:"🖼️",vow:"🔊",vl:"🎼",vq:"👂",tbl:"🧮",syl:"🔗",blend:"🧱",rd:"📚",wb:"🧩",miss:"🕵️",pos:"📍",hl:"🔎",hw:"📰",sent:"💬",cz:"✏️"};
+ $("mpc").textContent=dig(Math.min(S.lv,N.length))+" از "+dig(N.length);
+ $("mp").innerHTML=N.map((n,i)=>{const s=i<S.lv?"dn":i==S.lv?"cu":"lk";return (n.h?`<div class="sh">${n.h}</div>`:"")+`<div class="nd ${s}"${s=="cu"?' id="cur"':""}><button ${s=="lk"?"disabled":""} onclick="runNode(${i})">${s=="dn"?"✅":s=="lk"?"🔒":ic[n.k]}</button><small>${n.t}</small></div>`}).join("");
+ const c=$("cur");if(c)c.scrollIntoView({block:"center"})}
+function runLearn(i){const g=GA(N[i].g);LN={i,g,seen:new Set()};show("ln");$("lnt").textContent="📖 "+N[i].h;$("lnh").textContent="روی هر حرف بزن تا ببینی و بشنوی. همه را که دیدی، ادامه بده.";
+ $("lnd").style.display="none";$("lnb").disabled=true;
+ $("lng").innerHTML=g.map((a,j)=>`<button class="l" style="background:hsl(${hue(a[0])} 85% 94%);border-color:hsl(${hue(a[0])} 70% 80%)" onclick="lnTap(${j},this)"><span>${P(a[2])}</span><b>${a[0]}</b><small>${a[1]}</small></button>`).join("")}
+function lnTap(j,b){LN.seen.add(j);b.classList.add("k");detail(A.indexOf(LN.g[j]),"lnd");if(LN.seen.size==LN.g.length)$("lnb").disabled=false}
+function lnDone(){pathDone(LN.i);boom();snd(true);goNext()}
+
+function runVL(i){LN={i,seen:new Set()};show("ln");$("lnt").textContent="🎼 شش صدا";
+ $("lnh").textContent="سه صدای کوتاه (اَ اِ اُ) و سه صدای کشیده (آ او ای). با حرف «ب» بشنو. همزه و الف اول کلمه هم با همین صداها خوانده می‌شوند: اَسب، اِسم، اُردک.";
+ $("lnd").style.display="none";$("lnb").disabled=true;
+ $("lng").innerHTML=VW.map((v,j)=>`<button class="l" style="background:hsl(${j*55} 85% 94%);border-color:hsl(${j*55} 70% 80%)" onclick="vlTap(${j},this)"><b style="font-size:40px">ب${v[0]}</b><small>${v[1]} · ${v[2]}</small></button>`).join("")}
+function vlTap(j,b){const v=VW[j],s="ب"+v[0];LN.seen.add(j);b.classList.add("k");speak(s);const d=$("lnd");d.style.display="block";d.innerHTML=`<div class="big">${s}</div><h3>ب + ${v[1]}</h3><p style="color:var(--muted)">${v[3]}</p>`;if(LN.seen.size==6)$("lnb").disabled=false}
+let H={};
+function startHunt(ni){CUR=ni;H={ni,k:N[ni].k,r:0,ps:sh([0,1,2])};show("hunt");huntNext()}
+function huntNext(){if(H.r>=3){$("hx").innerHTML='<div class="pic" style="font-size:80px">🏆</div>';$("hq").textContent="";$("hf").textContent="مرحله را تمام کردی! ⭐⭐⭐";boom();pathDone(H.ni);$("hnx").textContent="مرحله‌ی بعد ←";$("hnx").onclick=goNext;$("hnx").disabled=false;return}
+ $("hnx").textContent="بعدی ←";$("hnx").onclick=huntNext;$("hnx").disabled=true;$("hf").textContent="";
+ const rows=HP[H.ps[H.r]].split(" . ").map(s=>s.replace(" .","").split(" ")),all=rows.flat(),L=H.k=="hl";
+ const cnt=f=>all.filter(f).length;let tg;
+ if(L){tg=R([...new Set(all.join("").split(""))].filter(c=>c!="ا"&&cnt(w=>w.includes(c))>=2&&cnt(w=>w.includes(c))<=5))}
+ else tg=R([...new Set(all)].filter(w=>cnt(x=>x==w)>=2));
+ const hit=w=>L?w.includes(tg):w==tg;H.left=cnt(hit);H.r++;
+ $("ht").textContent=L?"🔎 حرف را بیاب":"📰 کلمه را بیاب";$("hn").textContent=dig(H.r)+" از ۳";
+ $("hq").textContent=(L?"همه‌ی کلمه‌هایی که حرف «"+tg+"» دارند را بزن":"همه‌ی «"+tg+"» ها را در متن پیدا کن")+" ("+dig(H.left)+" تا)";
+ $("hx").innerHTML="";rows.forEach(r=>{const d=document.createElement("div");r.forEach(w=>{const b=document.createElement("button");b.className="hwd";b.textContent=w;b.dataset.m=hit(w)?1:0;
+  b.onclick=()=>{if(b.classList.contains("ok"))return;if(!hit(w)){b.classList.add("no");snd(false);setTimeout(()=>b.classList.remove("no"),400);return}
+   b.classList.add("ok");snd(true);if(--H.left==0){good(L?tg:null,10);$("hf").textContent="آفرین! همه را پیدا کردی 🌟";$("hnx").disabled=false}};
+  d.appendChild(b)});$("hx").appendChild(d)})}
+
 /* ---------- Quiz games ---------- */
-let Q={};
-function startQ(m){Q={m,round:0,lives:3,ok:0,streak:0};show("game");nextQ()}
-function nextQ(){
- if(Q.round>=10||Q.lives<=0)return endQ();
- Q.done=false;let it=R(A);Q.it=it;
- $("gl").textContent="❤️".repeat(Q.lives)+"🖤".repeat(3-Q.lives);$("gr").textContent=dig(Q.round+1)+" از ۱۰";$("gb").style.width=Q.round*10+"%";
+function startQ(m,ni){const free=ni==null;let T,D,W;
+ if(free){D=KL();T=D;if(D.length<5)return toast(LOCK);
+  if(m=="pos"||m=="miss"){W=WD(D.map(a=>a[0]),3,9,1);if(W.length<3)return toast("بعد از چند مرحله‌ی دیگر باز می‌شود 🔒")}}
+ else{const g=N[ni].g;T=g==null?A:GA(g);D=g==null?A:CU(g);W=WD(A.map(a=>a[0]),3,9,1);if(m=="vq"||m=="syl")T=A.filter(a=>!"آاوی".includes(a[0]));if(m=="rd")T=BK;if(m=="cz")T=SB.flat()}
+ CUR=free?null:ni;Q={m,ni,free,T,D,W,round:0,ok:0,lives:3,streak:0};$("nx").textContent="بعدی ←";$("nx").onclick=nextQ;show("game");nextQ()}
+function hud(){$("gl").textContent=Q.free?"❤️".repeat(Q.lives)+"🖤".repeat(3-Q.lives):"✅ "+dig(Q.ok)}
+function nextQ(){const RN=Q.free?10:8;
+ if(Q.round>=RN||(Q.free&&Q.lives<=0))return endQ();
+ Q.done=false;const wm=Q.m=="pos"||Q.m=="miss";const it=nxt(wm?Q.W:Q.T,Q);Q.it=it;
+ hud();$("gr").textContent=dig(Q.round+1)+" از "+dig(RN);$("gb").style.width=Q.round/RN*100+"%";
  $("fb").textContent="";$("nx").disabled=true;$("rep").style.display="none";
+ const WR=l=>{let c=sh(Q.D.filter(a=>a[0]!=l&&!sim(a[0],l)));if(c.length<3)c=c.concat(sh(A.filter(a=>a[0]!=l&&!sim(a[0],l)&&!c.includes(a))));return c.slice(0,3)};
  let opts,ans;
- const WW=()=>R(A.filter(a=>[...a[1]].length>=3&&new Set(a[1]).size==[...a[1]].length));
- if(Q.m=="vow"){const mk=R(MK);ans=it[0]+mk[0];opts=MK.map(m=>it[0]+m[0]);Q.say=ans;
+ if(Q.m=="vow"){ans=it[0]+R(MK)[0];opts=MK.map(m=>it[0]+m[0]);Q.say=ans;
   $("qp").innerHTML=P("👂");$("qt").textContent="کدام صدا را شنیدی؟";$("qh").textContent="گوش کن و درست را انتخاب کن.";}
- else if(Q.m=="rev"){ans=it[2];opts=sh([ans,...sh(A.filter(a=>a[0]!=it[0]&&!sim(a[0],it[0]))).slice(0,3).map(a=>a[2])]);Q.say=it[0];
+ else if(Q.m=="vq"||Q.m=="syl"){const v=R(V6);ans=it[0]+v;
+  if(Q.m=="vq"||Math.random()<.5)opts=sh([v,...sh(V6.filter(x=>x!=v)).slice(0,2)]).map(x=>it[0]+x);
+  else opts=sh([it[0],...sh(Q.T.filter(a=>a[0]!=it[0]&&!sim(a[0],it[0]))).slice(0,2).map(a=>a[0])]).map(x=>x+v);
+  Q.say=ans;$("qp").innerHTML=P("👂");$("qt").textContent=Q.m=="vq"?"کدام صدا را شنیدی؟":"کدام هجا را شنیدی؟";$("qh").textContent="گوش کن و درست را انتخاب کن.";}
+ else if(Q.m=="rd"){ans=it[0];opts=sh([ans,...sh(Q.T.filter(b=>b[0]!=ans)).slice(0,2).map(b=>b[0])]);Q.say=it[0];
+  $("qp").innerHTML=P(it[2]);$("qt").textContent="این تصویر کدام کلمه است؟";$("qh").textContent="کلمه را بخوان و درست را بزن.";}
+ else if(Q.m=="cz"){const w=it[1].split(" "),k=Math.floor(Math.random()*w.length);ans=w[k];const pool=[...new Set(SB.flat().flatMap(s=>s[1].split(" ")))].filter(x=>x!=ans);opts=sh([ans,...sh(pool).slice(0,2)]);Q.say=it[1];
+  $("qp").innerHTML=P(A.find(x=>x[1]==it[0])[2]);$("qt").textContent=w.map((c,j)=>j==k?"＿＿":c).join(" ");$("qh").textContent="کدام کلمه جا افتاده؟";}
+ else if(Q.m=="rev"){ans=it[2];opts=sh([ans,...WR(it[0]).map(a=>a[2])]);Q.say=it[0];
   $("qp").innerHTML=P("🔍");$("qt").textContent="کدام تصویر با «"+it[0]+"» شروع می‌شود؟";$("qh").textContent="تصویر درست را بزن.";}
- else if(Q.m=="pos"){it=WW();Q.it=it;const w=[...it[1]],k=Math.floor(Math.random()*w.length);ans=k==0?"اول":k==w.length-1?"آخر":"وسط";opts=["اول","وسط","آخر"];Q.say=it[1];
+ else if(Q.m=="pos"){const w=[...it[1]],k=Math.floor(Math.random()*w.length);ans=k==0?"اول":k==w.length-1?"آخر":"وسط";opts=["اول","وسط","آخر"];Q.say=it[1];
   $("qp").innerHTML=P(it[2]);$("qt").textContent="«"+w[k]+"» در «"+it[1]+"» کجاست؟";$("qh").textContent="اول، وسط یا آخر کلمه؟";}
- else if(Q.m=="miss"){it=WW();Q.it=it;const w=[...it[1]],k=Math.floor(Math.random()*w.length);ans=w[k];
-  opts=sh([ans,...sh(A.filter(a=>!sim(a[0],ans)&&a[0]!=ans).map(a=>a[0])).slice(0,3)]);Q.say=it[1];
+ else if(Q.m=="miss"){const w=[...it[1]],k=Math.floor(Math.random()*w.length);ans=w[k];opts=sh([ans,...WR(ans).map(a=>a[0])]);Q.say=it[1];
   $("qp").innerHTML=P(it[2]);$("qt").textContent=w.map((c,j)=>j==k?"＿":c).join(" ");$("qh").textContent="کدام حرف جا افتاده؟";}
- else{const wr=sh(A.filter(a=>a[0]!=it[0]&&!sim(a[0],it[0]))).slice(0,3).map(a=>a[0]);opts=sh([it[0],...wr]);ans=it[0];Q.say=it[1];
+ else{opts=sh([it[0],...WR(it[0]).map(a=>a[0])]);ans=it[0];Q.say=it[1];
   if(Q.m=="listen"){$("qp").innerHTML=P("🔊");$("qt").textContent="حرف اول کلمه را پیدا کن";$("qh").textContent="کلمه را بشنو.";}
   else{$("qp").innerHTML=P(it[2]);$("qt").textContent=it[1]+" با کدام حرف شروع می‌شود؟";$("qh").textContent="به تصویر نگاه کن.";}}
- Q.ans=ans;const g=$("stg");g.style.animation="none";g.offsetWidth;g.style.animation="";g.style.setProperty("--sc","hsl("+hue(Q.it[0])+" 85% 86%)");
- $("ans").innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.className="a";b.innerHTML=P(o);b.dataset.k=o;b.onclick=()=>pickA(o,b);$("ans").appendChild(b)});
- if(Q.m=="listen"||Q.m=="vow"){$("rep").style.display="";$("rep").onclick=()=>speak(Q.say);setTimeout(()=>speak(Q.say),300)}
-}
-function pickA(o,b){if(Q.done)return;const ok=o==Q.ans;
- if(!ok){b.classList.add("no");snd(false);react("🤔");Q.lives--;Q.streak=0;$("fb").textContent="اشکالی ندارد! جواب درست «"+(Q.m=="rev"?Q.it[1]:Q.ans)+"» است.";speak(Q.m=="vow"?Q.ans:Q.it[0]);Q.done=true}
- else{Q.done=true;Q.ok++;Q.streak++;const bonus=Q.streak>=3?5:0;good(Q.it[0],10+bonus);$("fb").textContent="آفرین! 🌟"+(bonus?" "+dig(Q.streak)+" درست پشت‌سرهم! +۵":"");speak(Q.m=="vow"?Q.ans:Q.it[1])}
+ Q.ans=ans;const g=$("stg");g.style.animation="none";g.offsetWidth;g.style.animation="";g.style.setProperty("--sc","hsl("+hue(it[0])+" 85% 86%)");
+ $("ans").innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.className="a";b.innerHTML=P(o);b.dataset.k=o;if(Q.m=="rd"||Q.m=="cz")b.style.fontSize="26px";b.onclick=()=>pickA(o,b);$("ans").appendChild(b)});
+ if(["listen","vow","vq","syl"].includes(Q.m)){$("rep").style.display="";$("rep").onclick=()=>speak(Q.say);setTimeout(()=>speak(Q.say),300)}}
+const SP=()=>["vow","vq","syl"].includes(Q.m)?Q.ans:Q.m=="rd"?Q.it[0]:Q.m=="cz"?Q.it[1]:null;
+function pickA(o,b){if(Q.done)return;Q.done=true;
+ if(o!=Q.ans){b.classList.add("no");snd(false);react("🤔");if(Q.free)Q.lives--;Q.streak=0;$("fb").textContent="اشکالی ندارد! جواب درست «"+(Q.m=="rev"?Q.it[1]:Q.ans)+"» است.";speak(SP()||Q.it[0])}
+ else{Q.ok++;Q.streak++;const bonus=Q.streak>=3?5:0;good(Q.it[0],10+bonus);$("fb").textContent="آفرین! 🌟"+(bonus?" "+dig(Q.streak)+" درست پشت‌سرهم! +۵":"");speak(SP()||Q.it[1])}
  document.querySelectorAll(".a").forEach(x=>{x.disabled=true;if(x.dataset.k==Q.ans)x.classList.add("ok")});
- Q.round++;$("nx").disabled=false;$("gl").textContent="❤️".repeat(Q.lives)+"🖤".repeat(3-Q.lives)}
-function endQ(){const w=Q.lives>0;$("qp").innerHTML=P(w?"🏆":"🌱");$("qt").textContent=w?"مرحله را تمام کردی!":"ربات خسته شد، دوباره تلاش کن";
- $("qh").textContent=dig(Q.ok)+" پاسخ درست از ۱۰";$("ans").innerHTML="";$("fb").textContent="";$("gb").style.width="100%";$("rep").style.display="none";
- if(w){S.stars+=3;save();$("fb").textContent="۳ ستاره جایزه گرفتی! ⭐⭐⭐"}
- $("nx").textContent="بازی دوباره";$("nx").disabled=false;$("nx").onclick=()=>{$("nx").textContent="بعدی ←";$("nx").onclick=nextQ;startQ(Q.m)}}
+ Q.round++;hud();$("nx").disabled=false}
+function endQ(){const pass=Q.free?Q.lives>0:Q.ok>=6;
+ $("qp").innerHTML=P(pass?"🏆":"🌱");$("qt").textContent=pass?"آفرین! تمام کردی!":Q.free?"ربات خسته شد، دوباره تلاش کن":"یک بار دیگر تمرین کن، می‌توانی!";
+ $("qh").textContent=dig(Q.ok)+" پاسخ درست"+(Q.free?" از ۱۰":" از ۸ (برای مرحله‌ی بعد حداقل ۶ تا لازم است)");
+ $("ans").innerHTML="";$("gb").style.width="100%";$("rep").style.display="none";$("fb").textContent="";
+ if(pass){boom();snd(true);if(Q.free){S.stars+=3;save();$("fb").textContent="۳ ستاره جایزه گرفتی! ⭐⭐⭐"}else{pathDone(Q.ni);$("fb").textContent="مرحله‌ی بعد باز شد! ⭐⭐⭐"}}
+ if(pass&&!Q.free){$("nx").textContent="مرحله‌ی بعد ←";$("nx").onclick=goNext}else{$("nx").textContent="دوباره";$("nx").onclick=()=>startQ(Q.m,Q.free?undefined:Q.ni)}
+ $("nx").disabled=false}
 
 /* ---------- Library ---------- */
 function showLib(){show("lib");$("det").style.display="none";
  $("lg").innerHTML=A.map((a,i)=>`<button class="l${S.learned.includes(a[0])?" k":""}" style="background:hsl(${hue(a[0])} 85% 94%);border-color:hsl(${hue(a[0])} 70% 80%)" onclick="detail(${i})"><span>${P(a[2])}</span><b>${a[0]}</b><small>${a[1]}</small></button>`).join("")}
-function detail(i){const a=A[i],d=$("det");d.style.display="block";
+function detail(i,id){const a=A[i],d=$(id||"det");d.style.display="block";
  d.innerHTML=`<div class="big">${a[0]}</div><div class="stage" style="--sc:hsl(${hue(a[0])} 85% 86%);width:150px"><div class="pic" style="font-size:80px">${P(a[2])}</div></div><h3>${a[1]}</h3><button class="btn b" onclick="speak('${a[0]}')">🔊 حرف</button> <button class="btn p" onclick="speak('${a[1]}')">🔊 کلمه</button>`;
- d.scrollIntoView({behavior:"smooth",block:"nearest"});speak(a[1])}
+ d.scrollIntoView({behavior:"smooth",block:"nearest"});speak(a[0])}
 
 /* ---------- Sound table ---------- */
-function showTable(){show("tbl");
+function showTable(){TB=0;show("tbl");$("tbn").style.display="none";
  const cols=[["َ","فتحه"],["ِ","کسره"],["ُ","ضمه"],["ا","ـا"],["و","ـو"],["ی","ـی"]];
  let h="<tr><th></th>"+cols.map(c=>`<th>${c[1]}</th>`).join("")+"</tr>";
  const rows=A.filter(a=>a[0]!="آ").map(a=>a[0]).concat(["ء"]);
@@ -249,37 +338,37 @@ function showTable(){show("tbl");
   cols.forEach((c,j)=>{let t;if(l=="ا")t=j<3?"ا"+c[0]:["آ","او","ای"][j-3];else t=l+c[0];
    h+=`<td><button onclick="cell(this,'${t}',${j})">${t}</button></td>`});h+="</tr>"});
  $("tb").innerHTML=h}
-function cell(b,t,j){document.querySelectorAll("td .on").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+let TB=0;function cell(b,t,j){if(CUR!=null&&N[CUR].k=="tbl"&&++TB>=8)$("tbn").style.display="";document.querySelectorAll("td .on").forEach(x=>x.classList.remove("on"));b.classList.add("on");
  $("tbig").textContent=t;$("tsub").textContent=j<3?MK[j][1]:["کشیده: «آ»","کشیده: «او»","کشیده: «ای»"][j-3];speak(t)}
 
 /* ---------- Balloons ---------- */
 let BT=null,BS=null,B={};
 function stopBal(){clearInterval(BT);clearInterval(BS);BT=BS=null}
-function startBal(){show("bal");const sk=$("sky");sk.innerHTML="";B={score:0,t:40,pops:0,tg:R(A)[0]};stopBal();setTarget(true);$("bf").textContent="";
+function startBal(){const p=KL();if(p.length<5)return toast(LOCK);CUR=null;show("bal");const sk=$("sky");sk.innerHTML="";B={score:0,t:40,pops:0,tg:R(p)[0],p};stopBal();setTarget(true);$("bf").textContent="";
  BS=setInterval(()=>{B.t--;$("bs").textContent="⏱️ "+dig(B.t);if(B.t<=0)endBal()},1000);
  BT=setInterval(spawn,750);}
-function setTarget(say){$("bt").textContent="بترکان: «"+B.tg+"»   ⭐"+dig(B.score);if(say)speak("حرف "+B.tg)}
-function spawn(){const sk=$("sky");const l=Math.random()<.4?B.tg:R(A.filter(a=>a[0]!=B.tg&&!sim(a[0],B.tg)))[0];
+function setTarget(say){$("bt").textContent="بترکان: «"+B.tg+"»   ⭐"+dig(B.score);if(say)speak(B.tg)}
+function spawn(){const sk=$("sky");const l=Math.random()<.4?B.tg:R(B.p.filter(a=>a[0]!=B.tg&&!sim(a[0],B.tg)))[0];
  const b=document.createElement("button");b.className="bl";b.textContent=l;b.style.left=Math.random()*(sk.clientWidth-64)+"px";b.style.background=R(["#ff6b8b","#3d72d9","#2fb985","#f59e0b","#8b5cf6"]);
- b.onclick=()=>{if(l==B.tg){B.score++;B.pops++;b.remove();if(B.pops%6==0){B.tg=R(A.filter(a=>a[0]!=B.tg))[0];setTarget(true)}else setTarget(false)}else{B.score=Math.max(0,B.score-1);b.style.opacity=.3;setTarget(false);$("bf").textContent="این «"+l+"» است. دنبال «"+B.tg+"» بگرد!"}};
+ b.onclick=()=>{if(l==B.tg){B.score++;B.pops++;b.remove();if(B.pops%6==0){B.tg=R(B.p.filter(a=>a[0]!=B.tg))[0];setTarget(true)}else setTarget(false)}else{B.score=Math.max(0,B.score-1);b.style.opacity=.3;setTarget(false);$("bf").textContent="این «"+l+"» است. دنبال «"+B.tg+"» بگرد!"}};
  b.onanimationend=()=>b.remove();sk.appendChild(b)}
 function endBal(){stopBal();$("sky").innerHTML='<div class="q"><div class="pic">🏆</div></div>';const st=Math.floor(B.score/3);S.stars+=st;S.points+=B.score*5;S.daily+=Math.min(B.score,5);save();
  $("bf").innerHTML="تمام شد! "+dig(B.score)+" بادکنک ترکاندی و "+dig(st)+" ستاره گرفتی ⭐<br><button class='btn b' onclick='startBal()'>دوباره</button>"}
 
 /* ---------- Memory ---------- */
 let M={};
-function startMem(){show("mem");const p=sh(A).slice(0,6);let cs=[];p.forEach(a=>{cs.push({k:a[0],t:a[0]});cs.push({k:a[0],t:a[2]})});cs=sh(cs);
- M={cs,open:[],moves:0,found:0,lock:false};$("mf").textContent="";$("mm").textContent="۰ حرکت";draw()}
+function startMem(){const k=KL();if(k.length<5)return toast(LOCK);CUR=null;show("mem");const p=sh(k).slice(0,6);let cs=[];p.forEach(a=>{cs.push({k:a[0],t:a[0]});cs.push({k:a[0],t:a[2]})});cs=sh(cs);
+ M={n:p.length,cs,open:[],moves:0,found:0,lock:false};$("mf").textContent="";$("mm").textContent="۰ حرکت";draw()}
 function draw(){$("mg").innerHTML="";M.cs.forEach((c,i)=>{const b=document.createElement("button");b.className="c"+(c.m?" m f":c.f?" f":"");b.innerHTML=(c.f||c.m)?P(c.t):"🤖";b.onclick=()=>flip(i);$("mg").appendChild(b)})}
 function flip(i){const c=M.cs[i];if(M.lock||c.f||c.m)return;c.f=true;M.open.push(i);if(c.t.length<3&&/[\u0600-\u06FF]/.test(c.t))speak(c.t);draw();
  if(M.open.length==2){M.moves++;$("mm").textContent=dig(M.moves)+" حرکت";const[a,b]=M.open.map(x=>M.cs[x]);M.lock=true;
-  setTimeout(()=>{if(a.k==b.k){a.m=b.m=true;M.found++;speak(A.find(x=>x[0]==a.k)[1]);if(M.found==6){const st=M.moves<=9?3:2;S.stars+=st;S.points+=40;S.daily+=2;save();$("mf").textContent="آفرین! همه را پیدا کردی و "+dig(st)+" ستاره گرفتی ⭐"}}
+  setTimeout(()=>{if(a.k==b.k){a.m=b.m=true;M.found++;speak(A.find(x=>x[0]==a.k)[1]);if(M.found==M.n){const st=M.moves<=9?3:2;S.stars+=st;S.points+=40;S.daily+=2;save();$("mf").textContent="آفرین! همه را پیدا کردی و "+dig(st)+" ستاره گرفتی ⭐"}}
    a.f=b.f=false;M.open=[];M.lock=false;draw()},900)}}
 /* ---------- Tracing ---------- */
-let TR={i:0,d:false,pen:document.createElement("canvas")};
-function startTR(){show("trc");TR.i=Math.floor(Math.random()*A.length);trDraw()}
-function trNext(){TR.i=(TR.i+1)%A.length;trDraw()}
-function trDraw(){const c=$("cv"),x=c.getContext("2d"),L=A[TR.i];c.width=c.height=TR.pen.width=TR.pen.height=320;
+let TR={i:0,p:[],d:false,pen:document.createElement("canvas")};
+function startTR(){const k=KL();if(k.length<5)return toast(LOCK);CUR=null;TR.p=k;show("trc");TR.i=Math.floor(Math.random()*k.length);trDraw()}
+function trNext(){TR.i=(TR.i+1)%TR.p.length;trDraw()}
+function trDraw(){const c=$("cv"),x=c.getContext("2d"),L=TR.p[TR.i];c.width=c.height=TR.pen.width=TR.pen.height=320;
  $("tt").textContent=L[2]+" "+L[1];$("tf").textContent="با انگشتت روی حرف خاکستری رنگ کن.";
  x.clearRect(0,0,320,320);x.font="bold 250px Tahoma,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle="#d3dff5";x.fillText(L[0],160,165);
  TR.mask=x.getImageData(0,0,320,320).data;TR.pen.getContext("2d").clearRect(0,0,320,320);speak(L[0])}
@@ -291,20 +380,28 @@ function trDraw(){const c=$("cv"),x=c.getContext("2d"),L=A[TR.i];c.width=c.heigh
  c.onpointerup=c.onpointercancel=()=>TR.d=false})();
 function trCheck(){const pen=TR.pen.getContext("2d").getImageData(0,0,320,320).data;let tot=0,hit=0;
  for(let i=3;i<TR.mask.length;i+=4)if(TR.mask[i]>100){tot++;if(pen[i]>100)hit++}
- if(hit/tot>=.5){good(A[TR.i][0],10);$("tf").textContent="آفرین! عالی رنگ کردی 🌟";speak("آفرین")}else $("tf").textContent="کمی دیگر روی حرف رنگ کن، تقریباً رسیدی! 🖍️"}
+ if(hit/tot>=.5){good(TR.p[TR.i][0],10);$("tf").textContent="آفرین! عالی رنگ کردی 🌟";speak("آفرین")}else $("tf").textContent="کمی دیگر روی حرف رنگ کن، تقریباً رسیدی! 🖍️"}
 
 /* ---------- Word builder ---------- */
 let WB={};
-function startWB(){show("wb");WB={n:0};wbNext()}
-function wbNext(){if(WB.n>=5){$("wp").innerHTML=P("🏆");$("wsl").textContent="";$("wt").innerHTML="";$("wf").textContent="۵ کلمه ساختی! ۲ ستاره جایزه ⭐⭐";S.stars+=2;save();$("wx").textContent="دوباره";$("wx").onclick=startWB;$("wx").disabled=false;return}
+function startWB(ni){const free=ni==null;let pool,sent=false,bl=false;
+ if(free){const k=KL();if(k.length<5)return toast(LOCK);pool=WD(k.map(a=>a[0]),2,5);if(pool.length<3)return toast("بعد از چند مرحله‌ی دیگر باز می‌شود 🔒")}
+ else{const n=N[ni];sent=n.k=="sent";bl=n.k=="blend";pool=bl?BK:sent?SB[n.n]:WD(A.map(a=>a[0]),n.min,n.max)}
+ CUR=free?null:ni;WB={n:0,pool,sent,bl,ni};$("wtt").textContent=sent?"💬 جمله‌ساز":bl?"🧱 هجاچین":"🧩 کلمه‌ساز";show("wb");wbNext()}
+function wbNext(){if(WB.n>=5)return wbEnd();
  $("wx").textContent="بعدی ←";$("wx").onclick=wbNext;$("wx").disabled=true;
- const a=R(A.filter(x=>[...x[1]].length>=2&&[...x[1]].length<=5));WB.a=a;WB.w=[...a[1]];WB.i=0;WB.n++;$("wn").textContent=dig(WB.n)+" از ۵";
- $("wp").innerHTML=P(a[2]);$("wsl").textContent="";$("wf").textContent="";$("wt").innerHTML="";
- sh(WB.w).forEach(l=>{const b=document.createElement("button");b.className="a";b.textContent=l;
+ const it=nxt(WB.pool,WB);let u,pic;
+ if(WB.sent){pic=A.find(x=>x[1]==it[0])[2];u=it[1].split(" ");WB.say=it[1]}else if(WB.bl){pic=it[2];u=it[1].split("|");WB.say=it[0]}else{pic=it[2];u=[...it[1]];WB.say=it[1]}
+ WB.w=u;WB.i=0;WB.n++;$("wn").textContent=dig(WB.n)+" از ۵";$("wp").innerHTML=P(pic);$("wsl").textContent="";$("wf").textContent="";$("wt").innerHTML="";
+ sh(u).forEach(l=>{const b=document.createElement("button");b.className="a"+(WB.sent?" sw":"");b.textContent=l;
   b.onclick=()=>{if(l!=WB.w[WB.i]){b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400);return}
-   b.disabled=true;WB.i++;$("wsl").textContent=WB.w.slice(0,WB.i).join("");
-   if(WB.i==WB.w.length){good(a[0],10);$("wf").textContent="آفرین! «"+a[1]+"» را ساختی 🌟";speak(a[1]);$("wx").disabled=false}};
+   b.disabled=true;WB.i++;$("wsl").textContent=WB.w.slice(0,WB.i).join(WB.sent?" ":"");
+   if(WB.i==WB.w.length){good(WB.sent||WB.bl?null:it[0],10);$("wf").textContent="آفرین! «"+WB.say+"» را ساختی 🌟";speak(WB.say);$("wx").disabled=false}};
   $("wt").appendChild(b)})}
+function wbEnd(){$("wp").innerHTML=P("🏆");$("wsl").textContent="";$("wt").innerHTML="";boom();
+ if(WB.ni!=null){pathDone(WB.ni);$("wf").textContent="مرحله را تمام کردی! ⭐⭐⭐";$("wx").textContent="مرحله‌ی بعد ←";$("wx").onclick=goNext}
+ else{S.stars+=2;save();$("wf").textContent="۵ تا ساختی! ۲ ستاره جایزه ⭐⭐";$("wx").textContent="دوباره";$("wx").onclick=()=>startWB()}
+ $("wx").disabled=false}
 stats();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
